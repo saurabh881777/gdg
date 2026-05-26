@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aki-Cricket: The ultimate conversational AI cricket guessing game. Think of an IPL player, team, or match scenario, and our smart Gemini-powered AI will guess it in 15 questions!">
+    <meta name="theme-color" content="#0B0C10">
+    <title>Aki-Cricket | The Ultimate AI Cricket Akinator</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Premium Stadium Background with Floodlights -->
+    <div class="stadium-bg">
+        <div class="floodlight light-left"></div>
+        <div class="floodlight light-right"></div>
+        <div class="stadium-overlay"></div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header class="main-header glass-card">
+            <div class="header-logo" id="btn-home">
+                <span class="logo-text-glow">AKI</span><span class="logo-text-accent">-CRICKET</span>
+            </div>
+            
+            <div class="header-controls">
+                <div class="win-streak-badge" id="header-streak-container" style="display: none;">
+                    <span class="fire-icon">🔥</span>
+                    <span class="streak-count" id="header-streak-val">0</span>
+                </div>
+                <button class="icon-btn" id="btn-show-leaderboard" title="Leaderboard & Analytics">
+                    <svg viewBox="0 0 24 24" class="icon-svg"><path d="M16 11V3H8v6H2v12h20V11h-6zm-6-6h4v14h-4V5zm-6 8h4v6H4v-6zm16 6h-4v-8h4v8z"/></svg>
+                </button>
+                <button class="icon-btn" id="btn-show-settings" title="Settings & Gemini API">
+                    <svg viewBox="0 0 24 24" class="icon-svg"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Screen Container -->
+        <main class="screen-wrapper">
+
+            <!-- 1. LANDING SCREEN -->
+            <section id="screen-landing" class="screen active">
+                <div class="landing-hero">
+                    <div class="stadium-lights-top"></div>
+                    <h1 class="hero-title animate-glow">AKI-CRICKET</h1>
+                    <p class="hero-subtitle">The Legendary AI Cricket Akinator</p>
+                    <p class="hero-desc">Think of any IPL Player, iconic IPL Team, or legendary Match Scenario. The digital cricket oracle has exactly 15 Yes/No questions to read your mind!</p>
+                </div>
+
+                <div class="landing-card glass-card">
+                    <form id="setup-form" onsubmit="event.preventDefault();">
+                        <div class="input-group">
+                            <label for="player-name">Your Cricket Nickname</label>
+                            <input type="text" id="player-name" placeholder="E.g., MasterBlaster" required autocomplete="off" maxlength="15">
+                        </div>
+
+                        <div class="category-selector-container">
+                            <label>What are you thinking of?</label>
+                            <div class="category-options">
+                                <button type="button" class="category-btn active" data-category="Player">
+                                    <div class="cat-icon">🏏</div>
+                                    <span class="cat-title">IPL Player</span>
+                                    <span class="cat-hint">Dhoni, Kohli, Rashid...</span>
+                                </button>
+                                <button type="button" class="category-btn" data-category="Team">
+                                    <div class="cat-icon">🛡️</div>
+                                    <span class="cat-title">IPL Team</span>
+                                    <span class="cat-hint">CSK, RCB, MI, GT...</span>
+                                </button>
+                                <button type="button" class="category-btn" data-category="Scenario">
+                                    <div class="cat-icon">⚡</div>
+                                    <span class="cat-title">Match Scenario</span>
+                                    <span class="cat-hint">5 Sixes, 1-Run Win...</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-btn glow-btn btn-full" id="btn-start-game">
+                            ENTER THE STADIUM
+                        </button>
+                    </form>
+                </div>
+
+                <div class="quick-stats-row">
+                    <div class="stat-box glass-card">
+                        <span class="stat-val" id="landing-stat-total">0</span>
+                        <span class="stat-lbl">Games Played</span>
+                    </div>
+                    <div class="stat-box glass-card">
+                        <span class="stat-val" id="landing-stat-winrate">0%</span>
+                        <span class="stat-lbl">AI Accuracy</span>
+                    </div>
+                    <div class="stat-box glass-card">
+                        <span class="stat-val" id="landing-stat-streak">0</span>
+                        <span class="stat-lbl">Best Player Streak</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. GAMEPLAY SCREEN -->
+            <section id="screen-gameplay" class="screen">
+                <div class="gameplay-header">
+                    <div class="gameplay-hud-item">
+                        <span class="hud-label">QUESTION</span>
+                        <span class="hud-value" id="hud-question-number">1 / 15</span>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-track">
+                            <div class="progress-fill" id="question-progress-bar" style="width: 6.67%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="gameplay-hud-item align-right">
+                        <span class="hud-label">TIMER</span>
+                        <span class="hud-value" id="hud-game-timer">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Expressive Aki Card -->
+                <div class="aki-character-card glass-card" id="aki-character-box">
+                    <div class="aki-avatar-container">
+                        <div id="aki-svg-wrapper">
+                            <!-- Dynamic SVGs loaded via JS based on mood -->
+                        </div>
+                        <div class="avatar-shadow"></div>
+                    </div>
+
+                    <div class="aki-dialogue-box">
+                        <div class="speech-bubble">
+                            <p id="aki-question-text">Let me scan your cricket database... Is the player an Indian national?</p>
+                        </div>
+                        <div class="speech-arrow"></div>
+                    </div>
+                </div>
+
+                <!-- Answer Interaction Buttons -->
+                <div class="game-actions-container">
+                    <div class="answers-grid">
+                        <button class="action-btn answer-btn" data-answer="yes" id="btn-yes">
+                            <span class="ans-emoji">🟢</span> YES
+                        </button>
+                        <button class="action-btn answer-btn" data-answer="no" id="btn-no">
+                            <span class="ans-emoji">🔴</span> NO
+                        </button>
+                        <button class="action-btn answer-btn" data-answer="probably-yes" id="btn-p-yes">
+                            <span class="ans-emoji">🟡</span> PROBABLY YES
+                        </button>
+                        <button class="action-btn answer-btn" data-answer="probably-no" id="btn-p-no">
+                            <span class="ans-emoji">🟠</span> PROBABLY NOT
+                        </button>
+                        <button class="action-btn answer-btn btn-secondary-custom" data-answer="dont-know" id="btn-idk">
+                            <span class="ans-emoji">⚪</span> DON'T KNOW
+                        </button>
+                    </div>
+
+                    <!-- Bottom gameplay controls -->
+                    <div class="gameplay-bottom-controls">
+                        <button class="text-link-btn" id="btn-undo" disabled>
+                            <svg viewBox="0 0 24 24" class="btn-icon"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.2 8 12.5 8z"/></svg>
+                            Undo Last Answer
+                        </button>
+                        <button class="text-link-btn" id="btn-toggle-history">
+                            <svg viewBox="0 0 24 24" class="btn-icon"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                            History Drawer (<span id="history-count">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- History Sliding Panel -->
+                <div class="history-drawer-overlay" id="history-overlay"></div>
+                <div class="history-drawer glass-card" id="history-drawer">
+                    <div class="drawer-header">
+                        <h3>Match Query History</h3>
+                        <button class="icon-btn-close" id="btn-close-history">&times;</button>
+                    </div>
+                    <div class="drawer-body" id="history-list-container">
+                        <!-- History items populated dynamically -->
+                        <div class="empty-history">No questions asked yet. Let's play!</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. GUESS SCREEN -->
+            <section id="screen-guessing" class="screen">
+                <div class="guessing-container">
+                    <h2 class="section-title">THE ORACLE REVEALS...</h2>
+                    
+                    <div class="guess-card-container">
+                        <div class="guess-card-inner" id="guess-card-3d">
+                            <!-- Front of Card: Mystery Gold Shield -->
+                            <div class="guess-card-front glass-card golden-border">
+                                <div class="gold-sparkle"></div>
+                                <div class="mystery-symbol">?</div>
+                                <p>Unlocking Cricket Consciousness...</p>
+                                <button class="primary-btn glow-btn shadow-gold" id="btn-reveal-guess">REVEAL THE GUESS</button>
+                            </div>
+                            
+                            <!-- Back of Card: The AI's Actual Guess -->
+                            <div class="guess-card-back glass-card golden-border">
+                                <div class="guess-header">
+                                    <span class="badge-gold" id="guess-card-category">PLAYER</span>
+                                </div>
+                                <div class="guess-avatar-placeholder">
+                                    <span class="guess-emoji-icon" id="guess-card-emoji">🏏</span>
+                                </div>
+                                <h3 class="guess-name" id="guess-card-name">Mahendra Singh Dhoni</h3>
+                                <p class="guess-subtitle" id="guess-card-desc">The legendary captain of Chennai Super Kings, famous for finishing matches with a six.</p>
+                                
+                                <div class="guess-stats-row">
+                                    <div class="mini-stat">
+                                        <span class="mini-val" id="guess-card-confidence">92%</span>
+                                        <span class="mini-lbl">AI Confidence</span>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <span class="mini-val" id="guess-card-qcount">11</span>
+                                        <span class="mini-lbl">Questions Asked</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback controls (Visible after card reveal) -->
+                    <div class="guess-feedback-container" id="guess-feedback-actions" style="display: none;">
+                        <p class="feedback-prompt">Did the AI guess what you were thinking of?</p>
+                        <div class="feedback-buttons">
+                            <button class="action-btn glow-btn btn-success" id="btn-guess-correct">
+                                🏆 YES, YOU GOT IT!
+                            </button>
+                            <button class="action-btn btn-danger" id="btn-guess-wrong">
+                                ❌ NO, THAT'S WRONG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. GAME OVER SCREEN -->
+            <section id="screen-gameover" class="screen">
+                <div class="gameover-container">
+                    <div class="gameover-header glass-card">
+                        <div class="result-badge" id="gameover-result-title">AI WIN</div>
+                        <div class="gameover-avatar">
+                            <div id="gameover-aki-svg"></div>
+                        </div>
+                        <h2 class="gameover-headline" id="gameover-dialogue">Unbelievable! The pitch belongs to me!</h2>
+                    </div>
+
+                    <!-- Learning Form (If AI Lost) -->
+                    <div class="learning-panel glass-card" id="learning-container" style="display: none;">
+                        <h3 class="neon-title-green">Aki Wants to Learn!</h3>
+                        <p>Who/what were you thinking of? Help Aki expand his cricket knowledge!</p>
+                        
+                        <form id="learning-form" onsubmit="event.preventDefault();">
+                            <div class="input-row">
+                                <div class="input-group flex-2">
+                                    <label for="correct-entity-name">Correct Answer</label>
+                                    <input type="text" id="correct-entity-name" placeholder="E.g., Ruturaj Gaikwad" required autocomplete="off">
+                                </div>
+                                <div class="input-group flex-1">
+                                    <label for="correct-entity-desc">Brief Description / Hint</label>
+                                    <input type="text" id="correct-entity-desc" placeholder="E.g., Right-handed CSK opening batsman" required autocomplete="off">
+                                </div>
+                            </div>
+                            <button type="submit" class="primary-btn btn-full" id="btn-submit-knowledge">SUBMIT KNOWLEDGE</button>
+                        </form>
+                    </div>
+
+                    <!-- Match Summary Info -->
+                    <div class="match-summary glass-card">
+                        <h3>Match Scorecard</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="summary-lbl">Opponent</span>
+                                <span class="summary-val" id="summary-player-name">Player</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-lbl">Topic Category</span>
+                                <span class="summary-val" id="summary-category">Player</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-lbl">Overs Faced (Questions)</span>
+                                <span class="summary-val" id="summary-questions">12 / 15</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-lbl">Match Duration</span>
+                                <span class="summary-val" id="summary-duration">01:14</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-lbl">Final Aki Mood</span>
+                                <span class="summary-val" id="summary-mood">Cocky</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-lbl">Current Win Streak</span>
+                                <span class="summary-val" id="summary-streak">0 🔥</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gameover-actions">
+                        <button class="primary-btn glow-btn" id="btn-restart">PLAY ANOTHER OVER</button>
+                        <button class="primary-btn btn-secondary-custom" id="btn-summary-leaderboard">LEADERBOARD</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. LEADERBOARD & ANALYTICS VIEW -->
+            <section id="screen-leaderboard" class="screen">
+                <div class="leaderboard-view-container">
+                    <h2 class="section-title text-glow-gold">STADIUM STATS & STANDINGS</h2>
+                    
+                    <div class="tabs-container">
+                        <button class="tab-btn active" data-tab="tab-standings">🏆 STANDINGS</button>
+                        <button class="tab-btn" data-tab="tab-analytics">📊 GLOBAL ANALYTICS</button>
+                    </div>
+
+                    <!-- Standing Tab -->
+                    <div class="tab-content active" id="tab-standings">
+                        <div class="leaderboard-card glass-card">
+                            <div class="table-responsive">
+                                <table class="leaderboard-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Rank</th>
+                                            <th>Player</th>
+                                            <th>Best Streak</th>
+                                            <th>Games Won</th>
+                                            <th>Games Lost</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="leaderboard-body">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div class="tab-content" id="tab-analytics">
+                        <div class="analytics-grid">
+                            <!-- Win Rate Chart -->
+                            <div class="analytics-card glass-card">
+                                <h3>AI Win vs Loss Ratio</h3>
+                                <div class="chart-container" id="chart-winrate-container">
+                                    <!-- Rendered dynamically as inline SVG -->
+                                </div>
+                            </div>
+                            
+                            <!-- Categories Distribution Chart -->
+                            <div class="analytics-card glass-card">
+                                <h3>Popular Guess Categories</h3>
+                                <div class="chart-container" id="chart-categories-container">
+                                    <!-- Rendered dynamically as inline SVG -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- General Analytics numbers -->
+                        <div class="global-stats-summary glass-card">
+                            <h3>Oracle Global Performance</h3>
+                            <div class="summary-stats-grid">
+                                <div class="summary-stat-box">
+                                    <span class="stat-number-green" id="global-total-matches">0</span>
+                                    <span class="stat-desc-lbl">Total Match Overs Played</span>
+                                </div>
+                                <div class="summary-stat-box">
+                                    <span class="stat-number-gold" id="global-avg-questions">0</span>
+                                    <span class="stat-desc-lbl">Average Questions Asked</span>
+                                </div>
+                                <div class="summary-stat-box">
+                                    <span class="stat-number-cyan" id="global-learning-records">0</span>
+                                    <span class="stat-desc-lbl">AI Learning Insights Logged</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="leaderboard-actions">
+                        <button class="primary-btn glow-btn btn-full" id="btn-leaderboard-back">BACK TO GATEWAY</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 6. MODAL SYSTEM -->
+    <!-- Settings & Gemini Config Modal -->
+    <div class="modal-overlay" id="modal-settings">
+        <div class="modal-card glass-card golden-border">
+            <div class="modal-header">
+                <h2>STADIUM SETTINGS & ENGINE CONFIG</h2>
+                <button class="icon-btn-close" id="btn-close-settings">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Gemini Integration Panel -->
+                <div class="config-section">
+                    <h3 class="config-title">⚡ Gemini Flash AI Connection (Google AI Studio)</h3>
+                    <p class="config-desc">Connect directly to Google AI Studio's Gemini 1.5 Flash. If you do not have an API key, Aki-Cricket will automatically default to the high-fidelity Offline Cricket Decision Tree!</p>
+                    
+                    <div class="input-group">
+                        <label for="gemini-api-key">Gemini API Key</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="gemini-api-key" placeholder="AIzaSy..." autocomplete="off">
+                            <button type="button" class="toggle-password-btn" id="btn-toggle-gemini-key">SHOW</button>
+                        </div>
+                    </div>
+                    
+                    <div class="api-status-bar">
+                        <span class="status-indicator status-offline" id="gemini-status-dot"></span>
+                        <span class="status-lbl" id="gemini-status-text">Using Local Offline Decision Tree</span>
+                        <button class="primary-btn btn-sm" id="btn-test-gemini" style="margin-left: auto;">Test API Key</button>
+                    </div>
+                </div>
+
+                <!-- Database Integration Panel -->
+                <div class="config-section">
+                    <h3 class="config-title">🛡️ Firebase Firestore Database Connection</h3>
+                    <p class="config-desc">Sync leaderboard entries, session analytics, and dynamic learning data to your personal Firebase cloud. Keep blank to seamlessly use local browser storage.</p>
+                    
+                    <div class="toggle-switch-wrapper">
+                        <span>Activate Remote Firebase Sync</span>
+                        <label class="switch-toggle">
+                            <input type="checkbox" id="firebase-sync-enable">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div id="firebase-credentials-inputs" style="display: none;">
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="fb-api-key">API Key</label>
+                                <input type="text" id="fb-api-key" placeholder="AIzaSy...">
+                            </div>
+                            <div class="input-group">
+                                <label for="fb-auth-domain">Auth Domain</label>
+                                <input type="text" id="fb-auth-domain" placeholder="project-id.firebaseapp.com">
+                            </div>
+                            <div class="input-group">
+                                <label for="fb-project-id">Project ID</label>
+                                <input type="text" id="fb-project-id" placeholder="project-id">
+                            </div>
+                            <div class="input-group">
+                                <label for="fb-app-id">App ID</label>
+                                <input type="text" id="fb-app-id" placeholder="1:12345:web:1234a">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sound configurations -->
+                <div class="config-section">
+                    <h3 class="config-title">🔊 Stadium Acoustics (Web Audio API Synthesizer)</h3>
+                    <div class="sound-slider-group">
+                        <div class="sound-control-item">
+                            <label>Sound Effects (SFX)</label>
+                            <label class="switch-toggle">
+                                <input type="checkbox" id="sound-sfx-enable" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="primary-btn glow-btn" id="btn-save-settings">APPLY CONFIGURATION</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script Bootstrapper -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
